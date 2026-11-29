@@ -55,7 +55,7 @@ em{font-style:italic}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .marquee{position:absolute;left:0;right:0;top:11%;z-index:0;pointer-events:none;white-space:nowrap;overflow:hidden}
 .marquee-track{display:inline-flex;gap:.35em;font-family:var(--f-display);font-size:clamp(110px,17vw,260px);line-height:1;
-  color:color-mix(in srgb,var(--hero-fg) 9%,transparent);animation:slide 46s linear infinite}
+  color:color-mix(in srgb,var(--hero-fg) 7%,transparent);animation:slide 90s linear infinite}
 @keyframes slide{to{transform:translateX(-50%)}}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;
   -webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.12) 0 30%,#000 40% 60%,rgba(0,0,0,.12) 70% 100%);mask-image:linear-gradient(to right,rgba(0,0,0,.12) 0 30%,#000 40% 60%,rgba(0,0,0,.12) 70% 100%)}
@@ -934,6 +934,38 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .verify-t .tot td{font-size:17px;font-weight:800;border-top:1px dashed var(--line);padding-top:10px}
 .verify-m{margin:0;font-size:13px;color:var(--ink-soft)}
 .verify .btn-ghost{align-self:flex-start;color:var(--ink);border-color:var(--line)}
+/* ── micro-interactions ── */
+/* 10. seuil de Doherty : chaque appui répond tout de suite (< 100 ms) */
+button,.btn-ghost,.order,.chip,.thumb{-webkit-tap-highlight-color:transparent}
+button:active,.btn-ghost:active,a.order:active,.chip:active{transform:scale(.96);transition:transform 60ms}
+/* bouton Ajouter : icône + texte */
+.add{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.add-ico{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.22);font-size:13px;line-height:1}
+/* 1. une pulsation pour confirmer */
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+#navCount.pulse{animation:pop .45s cubic-bezier(.3,1.6,.5,1),pulse .7s ease-out}
+.cart-bar.pulse:not(.hide){animation:pulse .7s ease-out}
+/* 2. agrandir au lieu de remplacer : la barre de commande grandit depuis un point */
+.cart-bar{transform-origin:50% 100%;transition:transform .42s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+.cart-bar.hide{transform:translateY(40px) scale(.2);opacity:0;pointer-events:none}
+/* 4. un effet élastique au bout : le panneau de commande s'ouvre avec un léger rebond */
+.cart{transition:transform .46s cubic-bezier(.25,1.25,.45,1)}
+.seg button[aria-pressed="true"]{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+/* 8. loi de Fitts : cibles tactiles d'au moins 44 px */
+.seg button{min-height:40px}
+.close-cart{width:44px;height:44px}
+.lines .stepper button{width:34px;height:34px}
+.arrow{width:44px;height:44px}
+.lang-sw button{height:34px;min-width:38px}
+@media (max-width:720px){
+  .arrow{width:44px;height:44px}
+  .seg button{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  #navCount.pulse,.cart-bar.pulse,.seg button[aria-pressed="true"]{animation:none}
+  .cart,.cart-bar{transition:none}
+}
 </style>
 
 <header class="nav">
@@ -1091,7 +1123,7 @@ const STR = {
     closed_note:h=>`Boutique fermée (${h}). Vous pouvez précommander : elle sera préparée dès l’ouverture.`,
     menu_title:'La carte', menu_sub:'Choisissez votre boisson et sa taille, on s’occupe du reste.', search:'Rechercher une boisson',
     empty_grid:q=>`Aucune boisson ne correspond à « ${q} ». Essayez « matcha » ou « fraise ».`,
-    size:'Taille', add:'Ajouter', added:'Ajouté ✓', less:'Retirer un', more:'Ajouter un',
+    size:'Taille', add:'Ajouter', added:'Ajouté', less:'Retirer un', more:'Ajouter un',
     cart_title:'Votre commande', cart_step:'Vérifiez vos boissons et choisissez comment les récupérer.', info_step:'Vos coordonnées pour préparer et livrer la commande.', close:'Fermer la commande',
     items:n=>`${n} article${n>1?'s':''}`, finalize:'Finaliser la commande →', pickup:'Mode de retrait',
     empty_b:'Votre gobelet est vide', empty:'Choisissez une boisson dans la carte ou depuis le haut de la page.',
@@ -1126,7 +1158,7 @@ const STR = {
     closed_note:h=>`Shop closed (${h}). You can pre-order: we will prepare it as soon as we open.`,
     menu_title:'Menu', menu_sub:'Pick your drink and its size, we take care of the rest.', search:'Search for a drink',
     empty_grid:q=>`No drink matches “${q}”. Try “matcha” or “strawberry”.`,
-    size:'Size', add:'Add', added:'Added ✓', less:'Remove one', more:'Add one',
+    size:'Size', add:'Add', added:'Added', less:'Remove one', more:'Add one',
     cart_title:'Your order', cart_step:'Check your drinks and choose how to get them.', info_step:'Your details so we can prepare and deliver your order.', close:'Close your order',
     items:n=>`${n} item${n>1?'s':''}`, finalize:'Checkout →', pickup:'How to get it',
     empty_b:'Your cup is empty', empty:'Pick a drink from the menu or from the top of the page.',
@@ -1416,11 +1448,11 @@ function renderChips(){
     const b = document.createElement('button'); b.className='chip'; b.setAttribute('aria-pressed', c.id===cat);
     const n = c.id==='all' ? DRINKS.length : DRINKS.filter(d=>d.cat.includes(c.id)).length;
     b.innerHTML = `${esc(c[LANG])}<small>${n}</small>`;
-    b.onclick = () => { cat = c.id; [...chips.children].forEach(x=>x.setAttribute('aria-pressed', x===b)); renderGrid(); };
+    b.onclick = () => { cat = c.id; [...chips.children].forEach(x=>x.setAttribute('aria-pressed', x===b)); renderGrid(false); };
     chips.appendChild(b);
   });
 }
-q.addEventListener('input', renderGrid);
+q.addEventListener('input', () => renderGrid(false));
 
 const picks = {};
 DRINKS.forEach(d => picks[d.id] = {size:'M', qty:1});
@@ -1443,8 +1475,7 @@ function renderGrid(animate = true){
         <div class="opt"><span class="opt-label"><span>${S().size}</span><span>${o.size==='M'?'500 ml':'700 ml'}</span></span>
           <div class="seg"><button data-v="M" aria-pressed="${o.size==='M'}">M</button><button data-v="L" aria-pressed="${o.size==='L'}">L</button></div></div>
         <div class="card-foot">
-          <div class="stepper"><button data-q="-1" aria-label="${S().less}">−</button><output>${o.qty}</output><button data-q="1" aria-label="${S().more}">+</button></div>
-          <button class="add">${S().add}</button>
+          <button class="add"><span class="add-ico" aria-hidden="true">+</span><span class="add-lbl">${S().add}</span></button>
         </div>
       </div>`;
     el.querySelector('.seg').addEventListener('click', e => {
@@ -1455,13 +1486,11 @@ function renderGrid(animate = true){
       if (!reduce) gsap.fromTo(pr, {y:-6, opacity:0}, {y:0, opacity:1, duration:.35, ease:'power2.out'});
       el.querySelector('.opt-label span:last-child').textContent = o.size==='M' ? '500 ml' : '700 ml';
     });
-    el.querySelector('.stepper').onclick = e => { const b=e.target.closest('button'); if(!b) return; o.qty = Math.max(1, Math.min(20, o.qty + +b.dataset.q)); el.querySelector('output').textContent = o.qty; };
     const add = el.querySelector('.add');
     add.onclick = () => {
-      addToCart(d.id, {...o}); fly(el.querySelector('img'));
-      add.classList.add('done'); add.textContent = S().added;
-      setTimeout(()=>{ add.classList.remove('done'); add.textContent = S().add; }, 1400);
-      o.qty = 1; el.querySelector('output').textContent = 1;
+      addToCart(d.id, {size:o.size, qty:1}); fly(el.querySelector('img'));
+      swapLabel(add, '✓', S().added, true);
+      clearTimeout(add._t); add._t = setTimeout(() => swapLabel(add, '+', S().add, false), 1400);
     };
     const media = el.querySelector('.card-media img');
     el.addEventListener('pointermove', e => { if (reduce || e.pointerType!=='mouse') return; const r = el.getBoundingClientRect();
@@ -1469,7 +1498,19 @@ function renderGrid(animate = true){
     el.addEventListener('pointerleave', () => gsap.to(media,{rotateX:0,rotateY:0,duration:.8}));
     grid.appendChild(el);
   });
-  if (animate && !reduce) gsap.from(grid.children, {y:24, opacity:0, duration:.6, stagger:.05, ease:'power3.out', clearProps:'all'});
+  if (animate && !reduce) revealOnView(grid.children);
+}
+
+// 5. les cartes se dévoilent par un masque quand on arrive sur la carte (une seule fois)
+function revealOnView(els){
+  els = [...els];
+  els.forEach(e => e.style.clipPath = 'inset(0 0 100% 0 round 18px)');
+  const io = new IntersectionObserver(entries => {
+    if (!entries.some(en => en.isIntersecting)) return;
+    io.disconnect();
+    gsap.to(els, {clipPath:'inset(0 0 0% 0 round 18px)', duration:.55, stagger:.06, ease:'power3.out', clearProps:'clipPath'});
+  }, {threshold:.15});
+  io.observe(grid);
 }
 
 /* ───────── HORAIRES : OUVERT / FERMÉ ───────── */
@@ -1805,7 +1846,21 @@ function renderDone(){
   };
   document.getElementById('again').onclick = () => { done = null; step = 'cart'; closeCart(); };
 }
-function bump(){ const b = document.getElementById('navCount'); b.classList.add('bump'); setTimeout(()=>b.classList.remove('bump'),300); }
+function bump(){
+  // 1. une pulsation confirme l'ajout (badge du panier + barre de commande)
+  ['navCount','cartBar'].forEach(id => { const el = document.getElementById(id); if (!el) return;
+    el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); });
+}
+// 3. changer d'icône et de texte avec un flou, au lieu d'un remplacement sec
+function swapLabel(btn, icon, label, ok){
+  const ico = btn.querySelector('.add-ico'), lbl = btn.querySelector('.add-lbl');
+  btn.classList.toggle('done', ok);
+  if (reduce || !ico){ if (ico) ico.textContent = icon; if (lbl) lbl.textContent = label; return; }
+  gsap.timeline()
+    .to([ico, lbl], {filter:'blur(6px)', opacity:0, scale:.8, duration:.12, ease:'power1.in'})
+    .add(() => { ico.textContent = icon; lbl.textContent = label; })
+    .to([ico, lbl], {filter:'blur(0px)', opacity:1, scale:1, duration:.22, ease:'power2.out', clearProps:'filter,transform'});
+}
 
 function fly(img){
   if (reduce) return;
@@ -1815,9 +1870,9 @@ function fly(img){
   const f = img.cloneNode(); f.className='fly'; document.body.appendChild(f);
   gsap.set(f, {left:a.left + a.width/2 - 28, top:a.top + a.height/2 - 35});
   gsap.timeline({onComplete:()=>f.remove()})
-    .to(f, {x:(b.left+b.width/2) - (a.left+a.width/2), duration:.8, ease:'power1.inOut'}, 0)
-    .to(f, {y:(b.top+Math.min(b.height,80)/2) - (a.top+a.height/2), duration:.8, ease:'back.in(1.6)'}, 0)
-    .to(f, {scale:.3, rotate:20, opacity:.2, duration:.8, ease:'power2.in'}, 0);
+    .to(f, {x:(b.left+b.width/2) - (a.left+a.width/2), duration:.5, ease:'power1.inOut'}, 0)
+    .to(f, {y:(b.top+Math.min(b.height,80)/2) - (a.top+a.height/2), duration:.5, ease:'back.in(1.4)'}, 0)
+    .to(f, {scale:.3, rotate:20, opacity:.2, duration:.5, ease:'power2.in'}, 0);
 }
 
 const scrim = document.getElementById('scrim');
