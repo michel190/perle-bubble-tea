@@ -19,7 +19,7 @@
   /* thème courant (réécrit par le JS à chaque boisson) */
   --bg1:#3A1D05; --bg2:#120802; --glow:rgba(255,150,20,.45); --hero-fg:#FFF1DC; --accent:#E5700A; --accent-ink:#FFFFFF; --tint:#FFF2DC;
   /* neutres fixes */
-  --ink:#24160F; --ink-soft:#574438; --paper:#FFFDFA; --line:rgba(36,22,15,.10); --night:#140C08;
+  --ink:#24160F; --ink-soft:#574438; --paper:#FFFDFA; --line:rgba(36,22,15,.10); --night:#1C130E;
   --f-display:"Gloock", "Times New Roman", Georgia, serif;
   --f-body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -202,7 +202,9 @@ h1 em{display:block}
   display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:800;font-size:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .cart-bar.hide{transform:translateY(180%)}
 .cart-bar span{font-variant-numeric:tabular-nums;white-space:nowrap}
-.cart-bar b{white-space:nowrap}
+.cart-bar b{white-space:nowrap;flex:none}
+.fin-sm{display:none}
+#cartBarCount{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .cart-bar b{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
 
 /* fly-to-cart */
@@ -316,7 +318,10 @@ textarea.msg{width:100%;min-height:150px;font-family:var(--f-mono);font-size:11.
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .shop{padding-block:24px 64px}
   .cart-bar{padding:10px 10px 10px 18px;font-size:13px}
-  .cart-bar b{padding:9px 14px}
+  .cart-bar b{padding:8px 14px;font-size:14px;min-height:44px}
+  #cartBarCount{font-size:13px}
+  .fin-lg{display:none}
+  .fin-sm{display:inline}
   .chips{margin-inline:-4px;padding-inline:4px}
   .card-foot{flex-direction:column;align-items:stretch}
   .card-foot .stepper{justify-content:space-between}
@@ -966,6 +971,63 @@ button:active,.btn-ghost:active,a.order:active,.chip:active{transform:scale(.96)
   #navCount.pulse,.cart-bar.pulse,.seg button[aria-pressed="true"]{animation:none}
   .cart,.cart-bar{transition:none}
 }
+/* ── règles de mise en page ── */
+/* 7. plusieurs petites ombres superposées plutôt qu'une grosse */
+:root{
+  --sh-1:0 1px 1px rgba(40,20,10,.05),0 2px 4px rgba(40,20,10,.06);
+  --sh-2:0 1px 2px rgba(40,20,10,.05),0 4px 8px rgba(40,20,10,.06),0 12px 24px rgba(40,20,10,.07);
+  --sh-3:0 2px 4px rgba(20,10,5,.10),0 8px 16px rgba(20,10,5,.14),0 24px 48px rgba(20,10,5,.18);
+}
+.shop-main{box-shadow:var(--sh-2)}
+.card:hover{box-shadow:var(--sh-2)}
+.cart,.verify-card{box-shadow:var(--sh-3)}
+.cart-bar{box-shadow:var(--sh-3)}
+.cta .btn-ghost{box-shadow:var(--sh-3)}
+.modes button[aria-pressed="true"]{box-shadow:var(--sh-1)}
+.fly{box-shadow:var(--sh-2)}
+/* 3. texte courant en regular */
+.hero-desc,.side-text,.card-desc,.cart-step,.pin-help,.verify-m,.geo-status,.foot p,.cart-empty{font-weight:400}
+/* 6. titres : interligne serré */
+.card-title h3{line-height:1.2}
+.cart-head h2,.done-view h3,.verify-card h2,.side-title,.foot h3{line-height:1.05}
+.line h4{line-height:1.25}
+/* 8. libellés en casse de phrase (plus de MAJUSCULES espacées) */
+.mono,.eyebrow,.opt-label,.tag,.foot h4,.verify-k,.counter{text-transform:none;letter-spacing:.01em}
+.eyebrow{font-size:13px}
+.opt-label{font-family:var(--f-body);font-size:13px;font-weight:600}
+.tag{font-family:var(--f-body);font-size:12px;font-weight:600}
+.foot h4{font-family:var(--f-body);font-size:14px;font-weight:700;color:#D8C4B6}
+.verify-k{font-family:var(--f-body);font-size:13px;font-weight:600}
+/* 9. texte teinté sur fond coloré (pas de blanc pur) */
+.add,.chip[aria-pressed="true"],.seg button[aria-pressed="true"],.cart-bar b{color:color-mix(in srgb,#fff 90%,var(--accent))}
+.order.wa{color:#F1FFF5}
+/* 10. alignés sur la ligne de base */
+.opt-label,.recap,.cart-bar,.card-title{align-items:baseline}
+.cart-bar{align-items:center}
+/* 13. padding : plus sur les côtés qu'en haut et en bas */
+.add{padding:11px 22px}
+.seg button{padding:10px 14px}
+.order{padding:14px 28px}
+.chip{padding:10px 20px}
+/* 15. plus d'espace au-dessus d'un groupe qu'en dessous de son titre */
+.form{gap:22px}
+.field{gap:8px}
+.opt{margin-top:4px}
+.foot h4{margin-bottom:10px}
+.totals{margin-top:6px}
+/* 2 + 20. texte = la moitié de la hauteur du bouton, et un appel à l'action bien plus gros */
+.order{min-height:56px;font-size:17px;line-height:28px}
+.cart-bar b{min-height:48px;display:inline-flex;align-items:center;font-size:15px;line-height:24px}
+.cta .btn-ghost{min-height:52px;display:inline-flex;align-items:center;padding:13px 30px;font-size:16px;line-height:26px}
+.add{min-height:44px;font-size:14px;line-height:22px}
+/* 5. « Retirer » à l'écart, discret, loin des boutons + / − */
+.line-del{margin-top:4px;padding:2px 0;font-size:12px;font-weight:600;color:#A33A2A;text-decoration:underline;text-underline-offset:3px}
+.line-del:hover{color:#7E2618}
+/* 19. un seul appel à l'action par état vide */
+.empty-cta{margin-top:14px;padding:12px 24px;min-height:44px;border-radius:999px;background:var(--accent);color:color-mix(in srgb,#fff 90%,var(--accent));font-weight:800;font-size:14px}
+.cart-empty{display:flex;flex-direction:column;align-items:center}
+.empty-grid{display:flex;flex-direction:column;align-items:center}
+.empty-grid p{margin:0}
 </style>
 
 <header class="nav">
@@ -1049,7 +1111,7 @@ button:active,.btn-ghost:active,a.order:active,.chip:active{transform:scale(.96)
   </div>
 </section>
 <div class="scrim" id="scrim"></div>
-<button class="cart-bar hide" id="cartBar"><span id="cartBarCount">0 article</span><b data-i18n="finalize">Finaliser la commande →</b></button>
+<button class="cart-bar hide" id="cartBar"><span id="cartBarCount">0 article</span><b><span class="fin-lg" data-i18n="finalize">Finaliser la commande →</span><span class="fin-sm" data-i18n="finalize_short">Commander →</span></b></button>
 </main>
 
 <footer class="foot" id="infos">
@@ -1089,23 +1151,23 @@ const DRINKS = [
   {id:'mangue', h:84, name:'Mangue', sub:'& perles', full:'Mangue Perles', cat:['fruite','lacte'], label:'Fruité', price:3500,
    desc:'Purée d’Alphonso, lait frais et cubes de mangue sur un lit de perles noires.',
    en:{name:'Mango', sub:'& pearls', full:'Mango Pearls', label:'Fruity', desc:'Alphonso mango purée, fresh milk and mango cubes over a bed of black pearls.'},
-   theme:{bg1:'#3A1D05',bg2:'#120802',glow:'rgba(255,150,20,.50)',fg:'#FFF1DC',accent:'#E8730C',ink:'#FFFFFF',tint:'#FFF1D9',rim:'#FFB347',card:'#FFD98A'}, fx:'mango'},
+   theme:{bg1:'#3A1D05',bg2:'#1C1006',glow:'rgba(255,150,20,.50)',fg:'#FFF1DC',accent:'#E8730C',ink:'#FFFFFF',tint:'#FFF1D9',rim:'#FFB347',card:'#FFD98A'}, fx:'mango'},
   {id:'fraise', name:'Fraise', sub:'lait rose', full:'Fraise Lait Rose', cat:['fruite','lacte'], label:'Fruité · Lacté', price:3500,
    desc:'Coulis de fraises Gariguette marbré dans un lait entier, perles au sucre de canne.',
    en:{name:'Strawberry', sub:'pink milk', full:'Strawberry Pink Milk', label:'Fruity · Milky', desc:'Gariguette strawberry coulis swirled into whole milk, cane sugar pearls.'},
-   theme:{bg1:'#3D0F1C',bg2:'#14040A',glow:'rgba(255,105,150,.45)',fg:'#FFE9EE',accent:'#D9466B',ink:'#FFFFFF',tint:'#FFEFF2',rim:'#FFC2D1',card:'#FFC9D6'}, fx:'berry'},
+   theme:{bg1:'#3D0F1C',bg2:'#1E0A11',glow:'rgba(255,105,150,.45)',fg:'#FFE9EE',accent:'#D9466B',ink:'#FFFFFF',tint:'#FFEFF2',rim:'#FFC2D1',card:'#FFC9D6'}, fx:'berry'},
   {id:'sucre-roux', name:'Sucre roux', sub:'tigré', full:'Sucre Roux Tigré', cat:['lacte'], label:'Lacté', price:3000,
    desc:'Sirop de muscovado coulé chaud sur les parois, lait entier froid. Les rayures se font seules.',
    en:{name:'Brown sugar', sub:'tiger', full:'Brown Sugar Tiger', label:'Milky', desc:'Muscovado syrup poured hot down the cup, cold whole milk. The stripes draw themselves.'},
-   theme:{bg1:'#3A2010',bg2:'#0E0603',glow:'rgba(214,140,70,.42)',fg:'#F7E7D4',accent:'#9A5420',ink:'#FFFFFF',tint:'#F7ECE1',rim:'#E7A061',card:'#EBCFAF'}, fx:'caramel'},
+   theme:{bg1:'#3A2010',bg2:'#190F09',glow:'rgba(214,140,70,.42)',fg:'#F7E7D4',accent:'#9A5420',ink:'#FFFFFF',tint:'#F7ECE1',rim:'#E7A061',card:'#EBCFAF'}, fx:'caramel'},
   {id:'the-noir', name:'Thé noir', sub:'glacé', full:'Thé Noir Glacé', cat:['the'], label:'Thé', price:2500,
    desc:'Assam infusé à froid douze heures, glaçons, nuage de lait et perles tièdes.',
    en:{name:'Black tea', sub:'iced', full:'Iced Black Tea', label:'Tea', desc:'Assam cold-brewed for twelve hours, ice, a splash of milk and warm pearls.'},
-   theme:{bg1:'#301A0C',bg2:'#090403',glow:'rgba(225,95,35,.42)',fg:'#F5E4D0',accent:'#8A4A23',ink:'#FFFFFF',tint:'#F6EDE5',rim:'#FFB27A',card:'#E9C9AC'}, fx:'ice'},
+   theme:{bg1:'#301A0C',bg2:'#150D08',glow:'rgba(225,95,35,.42)',fg:'#F5E4D0',accent:'#8A4A23',ink:'#FFFFFF',tint:'#F6EDE5',rim:'#FFB27A',card:'#E9C9AC'}, fx:'ice'},
   {id:'matcha', name:'Matcha', sub:'d’Uji', full:'Matcha Uji Latte', cat:['the','lacte'], label:'Thé · Lacté', price:4000,
    desc:'Matcha de cérémonie fouetté à la main, lait d’avoine ou entier, perles au sucre roux.',
    en:{name:'Matcha', sub:'from Uji', full:'Uji Matcha Latte', label:'Tea · Milky', desc:'Ceremonial matcha whisked by hand, oat or whole milk, brown sugar pearls.'},
-   theme:{bg1:'#1D3412',bg2:'#060D04',glow:'rgba(150,205,80,.40)',fg:'#EEF4DC',accent:'#5D8A23',ink:'#FFFFFF',tint:'#EFF3E1',rim:'#CFE79A',card:'#D2E6AE'}, fx:'leaf'},
+   theme:{bg1:'#1D3412',bg2:'#0F180A',glow:'rgba(150,205,80,.40)',fg:'#EEF4DC',accent:'#5D8A23',ink:'#FFFFFF',tint:'#EFF3E1',rim:'#CFE79A',card:'#D2E6AE'}, fx:'leaf'},
 ];
 const CATS = [{id:'all',fr:'Tout',en:'All'},{id:'fruite',fr:'Fruités',en:'Fruity'},{id:'lacte',fr:'Lactés',en:'Milky'},{id:'the',fr:'Thés',en:'Teas'}];
 const SIZE_L = 500;
@@ -1125,9 +1187,9 @@ const STR = {
     empty_grid:q=>`Aucune boisson ne correspond à « ${q} ». Essayez « matcha » ou « fraise ».`,
     size:'Taille', add:'Ajouter', added:'Ajouté', less:'Retirer un', more:'Ajouter un',
     cart_title:'Votre commande', cart_step:'Vérifiez vos boissons et choisissez comment les récupérer.', info_step:'Vos coordonnées pour préparer et livrer la commande.', close:'Fermer la commande',
-    items:n=>`${n} article${n>1?'s':''}`, finalize:'Finaliser la commande →', pickup:'Mode de retrait',
+    items:n=>`${n} article${n>1?'s':''}`, finalize:'Finaliser la commande →', finalize_short:'Commander →', pickup:'Mode de retrait',
     empty_b:'Votre gobelet est vide', empty:'Choisissez une boisson dans la carte ou depuis le haut de la page.',
-    each:'l’unité', subtotal:'Sous-total', delivery:'Livraison', free_from:'(offerte dès 15 000 FCFA)', free:'Offerte', total:'Total', cont:'Continuer',
+    each:'l’unité', del:'Retirer', go_menu:'Voir la carte', clear:'Effacer la recherche', subtotal:'Sous-total', delivery:'Livraison', free_from:'(offerte dès 15 000 FCFA)', free:'Offerte', total:'Total', cont:'Passer à mes coordonnées',
     back:'← Modifier la commande', first:'Prénom', last:'Nom', phone:'Téléphone (WhatsApp)', phone_ph:'Ex. 90 00 00 00',
     where:'Où vous livrer ?', geo_btn:'Partager ma position exacte', geo_again:'Position partagée ✓ · mettre à jour', geo_wait:'Recherche de votre position…',
     geo_ok:a=>a<=5 ? `Position précise enregistrée (±${a} m).` : `Position enregistrée à ±${a} m seulement (objectif : 5 m). Pour plus de précision, mettez-vous dehors ou près d’une fenêtre, vérifiez que « Position exacte » est activée pour Safari ou Chrome dans les réglages, puis touchez « mettre à jour ».`,
@@ -1160,9 +1222,9 @@ const STR = {
     empty_grid:q=>`No drink matches “${q}”. Try “matcha” or “strawberry”.`,
     size:'Size', add:'Add', added:'Added', less:'Remove one', more:'Add one',
     cart_title:'Your order', cart_step:'Check your drinks and choose how to get them.', info_step:'Your details so we can prepare and deliver your order.', close:'Close your order',
-    items:n=>`${n} item${n>1?'s':''}`, finalize:'Checkout →', pickup:'How to get it',
+    items:n=>`${n} item${n>1?'s':''}`, finalize:'Checkout →', finalize_short:'Checkout →', pickup:'How to get it',
     empty_b:'Your cup is empty', empty:'Pick a drink from the menu or from the top of the page.',
-    each:'each', subtotal:'Subtotal', delivery:'Delivery', free_from:'(free from 15,000 FCFA)', free:'Free', total:'Total', cont:'Continue',
+    each:'each', del:'Remove', go_menu:'See the menu', clear:'Clear search', subtotal:'Subtotal', delivery:'Delivery', free_from:'(free from 15,000 FCFA)', free:'Free', total:'Total', cont:'Continue to my details',
     back:'← Edit order', first:'First name', last:'Last name', phone:'Phone (WhatsApp)', phone_ph:'e.g. 90 00 00 00',
     where:'Where should we deliver?', geo_btn:'Share my exact location', geo_again:'Location shared ✓ · update', geo_wait:'Finding your location…',
     geo_ok:a=>a<=5 ? `Precise location saved (±${a} m).` : `Location saved at only ±${a} m (target: 5 m). For better accuracy, go outside or near a window, make sure “Precise Location” is on for Safari or Chrome in your settings, then tap “update”.`,
@@ -1463,7 +1525,9 @@ function renderGrid(animate = true){
   const term = norm(q.value.trim());
   const list = DRINKS.filter(d => (cat==='all' || d.cat.includes(cat)) &&
     norm([d.full, d.desc, d.en.full, d.en.desc].join(' ')).includes(term));
-  grid.innerHTML = list.length ? '' : `<p class="empty-grid">${S().empty_grid(esc(q.value))}</p>`;
+  grid.innerHTML = list.length ? '' : `<div class="empty-grid"><p>${S().empty_grid(esc(q.value))}</p><button class="empty-cta" id="clearQ">${S().clear}</button></div>`;
+  const cq = document.getElementById('clearQ');
+  if (cq) cq.onclick = () => { q.value = ''; cat = 'all'; renderChips(); renderGrid(false); q.focus(); };
   list.forEach(d => {
     const o = picks[d.id];
     const el = document.createElement('article'); el.className='card'; el.dataset.id=d.id;
@@ -1652,23 +1716,27 @@ function renderCart(){
     <div class="modes" role="group" aria-label="${S().pickup}">${MODES.map(m=>`<button data-m="${m.id}" aria-pressed="${cart.mode===m.id}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg>${m[LANG]}</button>`).join('')}</div>
     ${cart.items.length ? `<ul class="lines">${cart.items.map((x,i)=>{ const d = DRINKS.find(d=>d.id===x.id); return `
       <li class="line" style="--c:${d.theme.card}"><img src="img/${d.id}-cut-t.webp?v=4" alt="">
-        <div style="min-width:0"><h4>${esc(tx(d,'full'))}</h4><p>${S().size} ${x.size} · ${x.size==='M'?'500 ml':'700 ml'} · ${eur(unit(d,x))}${x.qty>1?' '+S().each:''}</p></div>
+        <div style="min-width:0"><h4>${esc(tx(d,'full'))}</h4><p>${S().size} ${x.size} · ${x.size==='M'?'500 ml':'700 ml'} · ${eur(unit(d,x))}${x.qty>1?' '+S().each:''}</p><button class="line-del" data-del="${i}">${S().del}</button></div>
         <div class="line-right"><span class="lp">${eur(unit(d,x)*x.qty)}</span>
           <div class="stepper"><button data-i="${i}" data-q="-1" aria-label="${S().less}">−</button><output>${x.qty}</output><button data-i="${i}" data-q="1" aria-label="${S().more}">+</button></div></div>
       </li>`}).join('')}</ul>`
-      : `<div class="cart-empty"><b>${S().empty_b}</b>${S().empty}</div>`}
-    <dl class="totals">
+      : `<div class="cart-empty"><b>${S().empty_b}</b>${S().empty}<button class="empty-cta" id="emptyGo">${S().go_menu}</button></div>`}
+    ${cart.items.length ? `<dl class="totals">
       <dt>${S().subtotal}</dt><dd>${eur(t.sub)}</dd>
       ${cart.mode==='livraison' ? `<dt>${S().delivery}${t.fee===0 && t.sub>0 ? ' '+S().free_from : ''}</dt><dd>${t.fee ? eur(t.fee) : (t.sub>0 ? S().free : '—')}</dd>` : ''}
       <dt class="grand">${S().total}</dt><dd class="grand">${eur(t.total)}</dd>
     </dl>
     ${closedNote}
-    <button class="order" id="toInfo" ${t.n?'':'disabled'}>${S().cont}${t.n ? ' · '+eur(t.total) : ''}</button>`;
+    <button class="order" id="toInfo">${S().cont} · ${eur(t.total)}</button>` : ''}`;
   cartBody.querySelectorAll('.modes button').forEach(b => b.onclick = () => { cart.mode = b.dataset.m; save(); renderCart(); });
+  const eg = document.getElementById('emptyGo');
+  if (eg) eg.onclick = () => { closeCart(); document.getElementById('menu').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
+  cartBody.querySelectorAll('.line-del').forEach(b => b.onclick = () => { cart.items.splice(+b.dataset.del, 1); save(); renderCart(); });
   cartBody.querySelectorAll('.lines .stepper button').forEach(b => b.onclick = () => {
     const it = cart.items[+b.dataset.i]; it.qty += +b.dataset.q; if (it.qty<=0) cart.items.splice(+b.dataset.i,1); save(); renderCart();
   });
-  document.getElementById('toInfo').onclick = () => {
+  const ti = document.getElementById('toInfo');
+  if (ti) ti.onclick = () => {
     if (!orderNum) orderNum = '#P-' + String(Math.floor(1000 + Math.random()*9000));
     step = 'info'; errs = {}; renderCart(); cartEl.scrollTop = 0;
     setTimeout(() => document.getElementById('f-first')?.focus(), 60);
