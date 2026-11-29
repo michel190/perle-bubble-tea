@@ -1536,8 +1536,8 @@ function renderGrid(animate = true){
       <div class="card-body">
         <div class="card-title"><h3>${esc(tx(d,'full'))}</h3><span class="price">${eur(unit(d,o))}</span></div>
         <p class="card-desc">${esc(tx(d,'desc'))}</p>
-        <div class="opt"><span class="opt-label"><span>${S().size}</span><span>${o.size==='M'?'500 ml':'700 ml'}</span></span>
-          <div class="seg"><button data-v="M" aria-pressed="${o.size==='M'}">M</button><button data-v="L" aria-pressed="${o.size==='L'}">L</button></div></div>
+        <div class="opt">
+          <div class="seg" role="group" aria-label="${S().size}"><button data-v="M" aria-pressed="${o.size==='M'}">M</button><button data-v="L" aria-pressed="${o.size==='L'}">L</button></div></div>
         <div class="card-foot">
           <button class="add"><span class="add-ico" aria-hidden="true">+</span><span class="add-lbl">${S().add}</span></button>
         </div>
@@ -1548,7 +1548,6 @@ function renderGrid(animate = true){
       el.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x===b));
       const pr = el.querySelector('.price'); pr.textContent = eur(unit(d,o));
       if (!reduce) gsap.fromTo(pr, {y:-6, opacity:0}, {y:0, opacity:1, duration:.35, ease:'power2.out'});
-      el.querySelector('.opt-label span:last-child').textContent = o.size==='M' ? '500 ml' : '700 ml';
     });
     const add = el.querySelector('.add');
     add.onclick = () => {
